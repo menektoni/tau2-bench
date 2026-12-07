@@ -31,6 +31,20 @@ RUNS = [  # (run_id, label, version, domain, note)
         "airline",
         "All 50 tasks, 3 tries each",
     ),
+    (
+        "baseline_airline_haiku_50x3",
+        "Airline baseline, 3 tries",
+        "stock",
+        "airline",
+        "Built-in agent, all 50 tasks, 3 tries each",
+    ),
+    (
+        "my_agent_v6_airline50x3",
+        "v6 checkpoint + fixes",
+        "v6",
+        "airline",
+        "All 50 tasks, 3 tries each",
+    ),
 ]
 
 
@@ -88,6 +102,8 @@ for run, label, ver, dom, note in RUNS:
                     e["todo"] = rd["my_agent_todo"]
                 if "my_agent_gate" in rd:
                     e["gate"] = rd["my_agent_gate"]
+                if "my_agent_checkpoint" in rd:
+                    e["checkpoint"] = rd["my_agent_checkpoint"]
             msgs.append(e)
         failed = []
         if ri:
